@@ -1,31 +1,7 @@
-/* Portfolio behaviour: theme toggle, mobile nav, active-section highlight.
-   No dependencies, no network calls, no cookies. Theme preference is the only
-   thing persisted, in localStorage, which is not personal data. */
+/* Portfolio behaviour: mobile nav, active-section highlight.
+   No dependencies, no network calls, no cookies, no storage. */
 (function () {
   'use strict';
-
-  /* ---------- theme: auto → light → dark ---------- */
-  var root = document.documentElement;
-  var KEY = 'pa-theme';
-  var stored = null;
-
-  try { stored = localStorage.getItem(KEY); } catch (e) { /* private mode */ }
-  if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
-
-  var toggle = document.getElementById('themetoggle');
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var current = root.getAttribute('data-theme');
-      var effective = (current === 'light' || current === 'dark')
-        ? current
-        : (prefersDark ? 'dark' : 'light');
-      var next = effective === 'dark' ? 'light' : 'dark';
-
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem(KEY, next); } catch (e) { /* ignore */ }
-    });
-  }
 
   /* ---------- mobile navigation ---------- */
   var navBtn = document.querySelector('.navtoggle');

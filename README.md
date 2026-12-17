@@ -9,7 +9,7 @@ portfolio/
 ├── privacy.html                   # GDPR Art. 13/14 notice
 ├── assets/
 │   ├── css/style.css              # all styling, incl. dark mode + print stylesheet
-│   └── js/main.js                 # theme toggle, mobile nav, scroll highlight
+│   └── js/main.js                 # mobile nav, scroll highlight
 └── .github/workflows/deploy.yml   # validate + deploy to GitHub Pages
 ```
 
@@ -95,9 +95,9 @@ and no page-break orphans. Recruiters do print.
 
 ## Colour
 
-Light and dark palettes are both explicitly selected, not derived by inverting one from
-the other. Dark values are declared under both `prefers-color-scheme` and `[data-theme]`
-so the on-page toggle wins over the OS setting in either direction.
+Dark only, with a green accent (`--accent: #22c55e`). Text on green surfaces uses
+`--on-accent` (near-black) for contrast. There is no theme toggle, so the site stores
+nothing in the browser.
 
 Stat tile values sit in primary ink rather than the accent hue. Colour is not encoding
 anything on those tiles, so using it there would be decoration masquerading as meaning.

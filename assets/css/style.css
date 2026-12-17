@@ -1,23 +1,23 @@
 /* ============================================================
    Pankaj Aswal, portfolio
-   Palette roles follow the validated reference instance:
-   light surface #fcfcfb / page #f9f9f7, dark surface #1a1a19 / page #0d0d0d.
-   Numbers and labels wear text tokens, never the accent hue.
+   Dark only, green accent. Numbers and labels wear text tokens,
+   never the accent hue.
    ============================================================ */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --page:        #f9f9f7;
-  --surface:     #fcfcfb;
-  --ink:         #0b0b0b;
-  --ink-2:       #52514e;
-  --muted:       #898781;
-  --rule:        #e1e0d9;
-  --border:      rgba(11, 11, 11, 0.10);
-  --accent:      #2a78d6;
-  --accent-ink:  #184f95;
-  --wash:        rgba(42, 120, 214, 0.07);
+  --page:        #0d0d0d;
+  --surface:     #161716;
+  --ink:         #ffffff;
+  --ink-2:       #c3c2b7;
+  --muted:       #8a8c86;
+  --rule:        #2a2c2a;
+  --border:      rgba(255, 255, 255, 0.10);
+  --accent:      #22c55e;
+  --accent-ink:  #6ee7a0;
+  --on-accent:   #0d0d0d;
+  --wash:        rgba(34, 197, 94, 0.10);
 
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -25,37 +25,6 @@
   --max: 60rem;
   --gutter: clamp(1.15rem, 4vw, 2.5rem);
   --radius: 10px;
-}
-
-/* Dark values declared under both scopes: media query covers the OS setting,
-   the data-theme scope covers the on-page toggle and must win either way. */
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) {
-    color-scheme: dark;
-    --page:       #0d0d0d;
-    --surface:    #1a1a19;
-    --ink:        #ffffff;
-    --ink-2:      #c3c2b7;
-    --muted:      #898781;
-    --rule:       #2c2c2a;
-    --border:     rgba(255, 255, 255, 0.10);
-    --accent:     #3987e5;
-    --accent-ink: #86b6ef;
-    --wash:       rgba(57, 135, 229, 0.12);
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page:       #0d0d0d;
-  --surface:    #1a1a19;
-  --ink:        #ffffff;
-  --ink-2:      #c3c2b7;
-  --muted:      #898781;
-  --rule:       #2c2c2a;
-  --border:     rgba(255, 255, 255, 0.10);
-  --accent:     #3987e5;
-  --accent-ink: #86b6ef;
-  --wash:       rgba(57, 135, 229, 0.12);
 }
 
 /* ---------- reset ---------- */
@@ -88,10 +57,10 @@ a:hover { color: var(--accent); }
 
 .skip {
   position: absolute; left: -9999px; top: 0; z-index: 100;
-  background: var(--accent); color: #fff; padding: .7rem 1.1rem;
+  background: var(--accent); color: var(--on-accent); padding: .7rem 1.1rem;
   border-radius: 0 0 var(--radius) 0; font-weight: 600; text-decoration: none;
 }
-.skip:focus { left: 0; color: #fff; }
+.skip:focus { left: 0; color: var(--on-accent); }
 
 /* ---------- top bar ---------- */
 .topbar {
@@ -108,7 +77,7 @@ a:hover { color: var(--accent); }
 .brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); font-weight: 600; }
 .brand__mark {
   display: grid; place-items: center; width: 1.7rem; height: 1.7rem;
-  border-radius: 6px; background: var(--accent); color: #fff;
+  border-radius: 6px; background: var(--accent); color: var(--on-accent);
   font: 600 .68rem/1 var(--sans); letter-spacing: .02em;
 }
 .brand__text { font-size: .95rem; }
@@ -120,21 +89,12 @@ a:hover { color: var(--accent); }
 }
 .navlinks a:hover { background: var(--wash); color: var(--ink); }
 
-.themetoggle, .navtoggle {
+.navtoggle {
   display: grid; place-items: center; width: 2.15rem; height: 2.15rem; flex: none;
   background: transparent; border: 1px solid var(--border); border-radius: 7px;
   color: var(--ink-2); cursor: pointer;
 }
-.themetoggle:hover, .navtoggle:hover { color: var(--ink); background: var(--wash); }
-.themetoggle svg { width: 1.05rem; height: 1.05rem; }
-:root[data-theme="dark"] .i-sun, :root[data-theme="light"] .i-moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) .i-sun { display: none; }
-  :root:where(:not([data-theme="light"])) .i-moon { display: block; }
-}
-@media (prefers-color-scheme: light) {
-  :root:where(:not([data-theme="dark"])) .i-moon { display: none; }
-}
+.navtoggle:hover { color: var(--ink); background: var(--wash); }
 
 .navtoggle { display: none; margin-left: auto; gap: 3px; }
 .navtoggle span { display: block; width: 15px; height: 1.6px; background: currentColor; border-radius: 2px; }
@@ -178,11 +138,10 @@ a:hover { color: var(--accent); }
   font-size: .8rem; font-weight: 500; color: var(--ink-2);
 }
 .status__dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #1f9d55;
-  box-shadow: 0 0 0 3px rgba(31, 157, 85, .18);
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .22);
 }
 
-/* Terminal stays dark in both themes; it reads as a terminal, not a card. */
 .term {
   margin: 0; overflow: hidden;
   background: #141413; border: 1px solid var(--border); border-radius: var(--radius);
@@ -198,9 +157,9 @@ a:hover { color: var(--accent); }
   margin: 0; padding: 1rem 1.1rem 1.15rem; overflow-x: auto;
   font: 400 .8rem/1.65 var(--mono); color: #e8e7e1; white-space: pre;
 }
-.term__p { color: #86b6ef; }
+.term__p { color: var(--accent); }
 .term__k { color: #c3c2b7; }
-.term__ok { color: #5fd08f; }
+.term__ok { color: var(--accent-ink); }
 .term__cursor {
   display: inline-block; width: .55em; height: 1.05em; margin-left: .25em;
   vertical-align: -0.15em; background: #e8e7e1;
@@ -236,10 +195,8 @@ a:hover { color: var(--accent); }
 }
 .btn svg { width: 1rem; height: 1rem; }
 .btn:hover { border-color: var(--accent); color: var(--ink); background: var(--wash); }
-.btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn--primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
-:root[data-theme="dark"] .btn--primary:hover,
-:root:where(:not([data-theme="light"])) .btn--primary:hover { color: #0d0d0d; }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn--primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
 
 /* ---------- sections ---------- */
 .section { padding: clamp(2.5rem, 6vw, 4rem) 0; }
@@ -406,7 +363,7 @@ a:hover { color: var(--accent); }
   html { scroll-behavior: auto; }
   body { font-size: 10pt; line-height: 1.42; }
 
-  .topbar, .cta, .skip, .themetoggle, .navtoggle, .footer__links, .term, .status { display: none !important; }
+  .topbar, .cta, .skip, .navtoggle, .footer__links, .term, .status { display: none !important; }
   .hero__grid { display: block; }
   .hero__tagline { font-size: 11pt; max-width: none; }
   .cases { grid-template-columns: 1fr; }
