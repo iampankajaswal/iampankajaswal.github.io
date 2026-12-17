@@ -83,14 +83,36 @@
 <!-- ───────────────────────── HERO ───────────────────────── -->
 <section class="hero" id="top">
   <div class="wrap">
-    <p class="hero__eyebrow">SRE / DevOps Engineer &middot; 10 years</p>
-    <h1 class="hero__name">Pankaj Aswal</h1>
-    <p class="hero__pitch">
-      I build secure, observable, scalable multi-cloud infrastructure on AWS, GCP and Azure,
-      mostly for regulated FinTech and telecom. My work runs from Terraform and Ansible through
-      CI/CD and container orchestration to the observability that catches problems before
-      customers notice them, including hybrid and on-premise deployments inside tight networks.
-    </p>
+    <div class="hero__grid">
+      <div class="hero__text">
+        <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to opportunities</p>
+        <p class="hero__eyebrow">SRE / DevOps Engineer &middot; 10 years</p>
+        <h1 class="hero__name">Pankaj Aswal</h1>
+        <p class="hero__tagline">I build the platforms that regulated businesses can't afford to have go down.</p>
+        <p class="hero__pitch">
+          Secure, observable, scalable multi-cloud infrastructure on AWS, GCP and Azure, mostly for
+          regulated FinTech and telecom. My work runs from Terraform and Ansible through CI/CD and
+          container orchestration to the observability that catches problems before customers
+          notice them, including hybrid and on-premise deployments inside tight networks.
+        </p>
+      </div>
+
+      <figure class="term" aria-label="Profile summary in terminal form">
+        <div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>~/pankaj</em></div>
+<pre class="term__body"><span class="term__p">$</span> whoami
+pankaj-aswal  # sre / devops engineer
+
+<span class="term__p">$</span> cat profile.yml
+<span class="term__k">experience:</span> 10 years
+<span class="term__k">clouds:</span>     [aws, azure, gcp]
+<span class="term__k">platform:</span>   kubernetes (eks), terraform
+<span class="term__k">domains:</span>    [fintech, retail, telecom]
+<span class="term__k">current:</span>    sre @ adidas
+
+<span class="term__p">$</span> echo $STATUS
+<span class="term__ok">open-to-work</span>  relocation: eu, japan, uae<span class="term__cursor" aria-hidden="true"></span></pre>
+      </figure>
+    </div>
 
     <!-- Availability: EU employers screen on these four facts first -->
     <dl class="availability" aria-label="Availability and work eligibility">
@@ -276,6 +298,9 @@
           <li>Enforced infrastructure security through Kubernetes RBAC, with SonarQube scanning continuously for bugs, code smells and common security hotspots to keep the codebase clean and maintainable.</li>
           <li>Automated operational workflows in Python, Bash and Ansible, removing manual intervention and deployment overhead across all environments.</li>
         </ul>
+        <ul class="tags" role="list">
+          <li>AWS EKS</li><li>Terraform</li><li>GitHub Actions</li><li>Jenkins</li><li>RDS PostgreSQL</li><li>Grafana</li><li>KEDA</li><li>WIZ</li><li>Trivy</li><li>Python</li>
+        </ul>
       </li>
 
       <li class="role">
@@ -293,6 +318,9 @@
           <li>Ran infrastructure capacity planning and resource optimisation that absorbed 30 percent traffic growth with no downtime or service degradation.</li>
           <li>Automated repetitive operational processes in Python, Bash and Groovy, improving deployment consistency across all regulated environments.</li>
         </ul>
+        <ul class="tags" role="list">
+          <li>AWS EKS</li><li>Kubernetes</li><li>Terraform</li><li>Ansible</li><li>Site-to-site VPN</li><li>Datadog</li><li>Prometheus</li><li>Jenkins</li><li>Kafka</li>
+        </ul>
       </li>
 
       <li class="role">
@@ -306,6 +334,9 @@
           <li>Improved platform reliability 30 percent through proactive monitoring, incident response optimisation and root cause analysis with documented postmortems.</li>
           <li>Managed hybrid on-premise and cloud infrastructure transitions, keeping service continuity intact through structured operational handovers.</li>
         </ul>
+        <ul class="tags" role="list">
+          <li>Azure</li><li>GCP</li><li>Kubernetes</li><li>Docker</li><li>Jenkins</li><li>Datadog</li>
+        </ul>
       </li>
 
       <li class="role">
@@ -318,6 +349,9 @@
           <li>Managed incident response, production support and operational activities for enterprise telecom infrastructure on Linux-based distributed environments.</li>
           <li>Coordinated cross-functional knowledge transfer and operational transition for large-scale production system handovers.</li>
         </ul>
+        <ul class="tags" role="list">
+          <li>Linux</li><li>AWS</li><li>Jenkins</li><li>Grafana</li><li>Incident response</li>
+        </ul>
       </li>
 
     </ol>
@@ -328,7 +362,7 @@
 <section class="section" id="projects">
   <div class="wrap">
     <h2 class="section__title">Selected work</h2>
-    <p class="section__lede">Two programmes that best show how I work. Context, what I did, what changed.</p>
+    <p class="section__lede">Four programmes that best show how I work. Context, what I did, what changed.</p>
 
     <div class="cases">
 
@@ -337,6 +371,11 @@
           <h3>Hybrid on-premise to AWS EKS migration</h3>
           <p class="case__org">Paytm Payments Bank</p>
         </header>
+        <ul class="case__metrics" role="list">
+          <li><strong>&lt;20 min</strong><span>total downtime</span></li>
+          <li><strong>RBI</strong><span>regulated workloads</span></li>
+          <li><strong>2019</strong><span>Rockstar Award</span></li>
+        </ul>
         <dl class="case__body">
           <dt>Context</dt>
           <dd>Banking workloads on on-premise Kubernetes under RBI compliance. Any downtime was a reportable event, and the on-premise estate could not simply be switched off while the move happened.</dd>
@@ -355,6 +394,11 @@
           <h3>Unified observability platform</h3>
           <p class="case__org">adidas and Paytm Payments Bank</p>
         </header>
+        <ul class="case__metrics" role="list">
+          <li><strong>100+</strong><span>services instrumented</span></li>
+          <li><strong>&minus;15%</strong><span>detection time</span></li>
+          <li><strong>&minus;20%</strong><span>MTTR</span></li>
+        </ul>
         <dl class="case__body">
           <dt>Context</dt>
           <dd>Over 100 services across both estates emitting telemetry into disconnected tools. Incidents began with an argument about which dashboard to trust.</dd>
@@ -365,6 +409,52 @@
         </dl>
         <ul class="tags" role="list">
           <li>Datadog APM</li><li>New Relic</li><li>Instana</li><li>Grafana</li><li>Prometheus</li><li>ELK Stack</li><li>CloudWatch</li><li>SLO design</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <h3>PostgreSQL fleet migration to Graviton</h3>
+          <p class="case__org">adidas</p>
+        </header>
+        <ul class="case__metrics" role="list">
+          <li><strong>110+</strong><span>RDS instances</span></li>
+          <li><strong>20-25%</strong><span>infrastructure cost cut</span></li>
+          <li><strong>Multi-AZ</strong><span>failover cutover</span></li>
+        </ul>
+        <dl class="case__body">
+          <dt>Context</dt>
+          <dd>A large estate of production AWS RDS PostgreSQL instances on Intel-based instance classes, carrying a significant share of the cloud bill. These databases backed live services, so stopping them for a migration was not an option.</dd>
+          <dt>What I did</dt>
+          <dd>Moved the fleet to Graviton using Multi-AZ failover, so each switch happened against a prepared standby rather than the live primary, with the instances managed through Terraform.</dd>
+          <dt>Result</dt>
+          <dd>Infrastructure costs down 20 to 25 percent, with better database throughput and latency than before the move.</dd>
+        </dl>
+        <ul class="tags" role="list">
+          <li>AWS RDS</li><li>PostgreSQL</li><li>Graviton</li><li>Multi-AZ</li><li>Terraform</li><li>FinOps</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <h3>Secure delivery pipelines for 90+ microservices</h3>
+          <p class="case__org">adidas</p>
+        </header>
+        <ul class="case__metrics" role="list">
+          <li><strong>90+</strong><span>microservices</span></li>
+          <li><strong>3</strong><span>scanners in the delivery path</span></li>
+          <li><strong>3</strong><span>deployment strategies</span></li>
+        </ul>
+        <dl class="case__body">
+          <dt>Context</dt>
+          <dd>A growing set of microservices on Kubernetes EKS that needed a consistent way to build, test and release, with security checks that could not be quietly skipped under deadline pressure.</dd>
+          <dt>What I did</dt>
+          <dd>Built CI/CD on GitHub Actions and Jenkins with WIZ and Trivy scanning and SonarQube quality gates inside the pipeline itself, and rolled services out with rolling, canary and blue-green strategies. Autoscaling with HPA, VPA and KEDA kept capacity matched to load.</dd>
+          <dt>Result</dt>
+          <dd>Every service ships through the same scanned path, so security is part of each release rather than a review step people can bypass.</dd>
+        </dl>
+        <ul class="tags" role="list">
+          <li>GitHub Actions</li><li>Jenkins</li><li>WIZ</li><li>Trivy</li><li>SonarQube</li><li>AWS EKS</li><li>KEDA</li>
         </ul>
       </article>
 
@@ -477,7 +567,7 @@
     <p class="footer__links">
       <a href="privacy.html">Privacy notice</a>
       <span aria-hidden="true">·</span>
-      <span>Last updated <time datetime="2026-08-31">31 August 2026</time></span>
+      <span>Last updated <time datetime="2026-12-17">17 December 2026</time></span>
     </p>
   </div>
 </footer>
