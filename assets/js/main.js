@@ -1,7 +1,60 @@
-/* Portfolio behaviour: mobile nav, active-section highlight.
+/* Portfolio behaviour: hero typing effects, mobile nav, active-section highlight.
    No dependencies, no network calls, no cookies, no storage. */
 (function () {
   'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  /* ---------- rotating specialities: type, hold, delete, next ---------- */
+  var rot = document.querySelector('.rotator__text');
+  if (rot && !reduceMotion) {
+    var words = [];
+    try { words = JSON.parse(rot.getAttribute('data-words')) || []; } catch (e) { /* keep static text */ }
+    if (words.length > 1) {
+      (async function loop() {
+        var i = 0;
+        await wait(2200);
+        for (;;) {
+          var current = words[i];
+          for (var n = current.length; n >= 0; n--) { rot.textContent = current.slice(0, n); await wait(28); }
+          i = (i + 1) % words.length;
+          var next = words[i];
+          await wait(260);
+          for (var m = 1; m <= next.length; m++) { rot.textContent = next.slice(0, m); await wait(55 + Math.random() * 45); }
+          await wait(2200);
+        }
+      })();
+    }
+  }
+
+  /* ---------- terminal: type each command, then print its output ----------
+     Lines are hidden with visibility (not display) so the window never resizes. */
+  var term = document.querySelector('.term__body');
+  if (term && !reduceMotion) {
+    var lines = Array.prototype.slice.call(term.querySelectorAll('.ln'));
+    lines.forEach(function (ln) { ln.classList.add('is-hidden'); });
+
+    (async function run() {
+      await wait(500);
+      for (var j = 0; j < lines.length; j++) {
+        var ln = lines[j];
+        var cmd = ln.classList.contains('cmd') ? ln.querySelector('.c') : null;
+        ln.classList.remove('is-hidden');
+        if (cmd) {
+          var text = cmd.textContent;
+          cmd.textContent = '';
+          ln.classList.add('is-typing');
+          await wait(450);
+          for (var k = 1; k <= text.length; k++) { cmd.textContent = text.slice(0, k); await wait(45 + Math.random() * 55); }
+          await wait(320);
+          ln.classList.remove('is-typing');
+        } else {
+          await wait(38);
+        }
+      }
+    })();
+  }
 
   /* ---------- mobile navigation ---------- */
   var navBtn = document.querySelector('.navtoggle');

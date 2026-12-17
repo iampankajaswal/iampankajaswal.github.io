@@ -71,6 +71,7 @@
       <li><a href="#credentials">Credentials</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <a class="navcta" href="mailto:iampankajaswal@gmail.com?subject=SRE%2FDevOps%20opportunity">Let's talk</a>
 
   </nav>
 </header>
@@ -83,9 +84,13 @@
     <div class="hero__grid">
       <div class="hero__text">
         <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to opportunities</p>
-        <p class="hero__eyebrow">SRE / DevOps Engineer &middot; 10 years</p>
-        <h1 class="hero__name">Pankaj Aswal</h1>
+        <h1 class="hero__name">Pankaj <span class="hero__surname">Aswal</span></h1>
         <p class="hero__tagline">I build the platforms that regulated businesses can't afford to have go down.</p>
+        <p class="rotator">
+          <span class="sr-only">SRE / DevOps Engineer with 10 years in Kubernetes, Terraform, observability, DevSecOps and multi-cloud.</span>
+          <span class="rotator__caret" aria-hidden="true">&gt;</span>
+          <span class="rotator__text" aria-hidden="true" data-words='["SRE / DevOps Engineer &middot; 10 years","Kubernetes &amp; AWS EKS","Terraform &amp; Infrastructure as Code","Observability &amp; SLO-driven alerting","DevSecOps &amp; Cloud Security","Multi-cloud: AWS &middot; Azure &middot; GCP"]'>SRE / DevOps Engineer &middot; 10 years</span><span class="rotator__cursor" aria-hidden="true"></span>
+        </p>
         <p class="hero__pitch">
           Secure, observable, scalable multi-cloud infrastructure on AWS, GCP and Azure, mostly for
           regulated FinTech and telecom. My work runs from Terraform and Ansible through CI/CD and
@@ -94,20 +99,39 @@
         </p>
       </div>
 
-      <figure class="term" aria-label="Profile summary in terminal form">
-        <div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>~/pankaj</em></div>
-<pre class="term__body"><span class="term__p">$</span> whoami
-pankaj-aswal  # sre / devops engineer
-
-<span class="term__p">$</span> cat profile.yml
-<span class="term__k">experience:</span> 10 years
-<span class="term__k">clouds:</span>     [aws, azure, gcp]
-<span class="term__k">platform:</span>   kubernetes (eks), terraform
-<span class="term__k">domains:</span>    [fintech, retail, telecom]
-<span class="term__k">current:</span>    sre @ adidas
-
-<span class="term__p">$</span> echo $STATUS
-<span class="term__ok">open-to-work</span>  relocation: eu, japan, uae<span class="term__cursor" aria-hidden="true"></span></pre>
+      <figure class="term">
+        <figcaption class="sr-only">Terminal summary: SRE / DevOps Engineer, 10 years, AWS, Azure and GCP, Kubernetes and Terraform, currently at adidas, open to relocation to the EU, Japan or UAE with two months notice.</figcaption>
+        <div class="term__bar" aria-hidden="true">
+          <span class="term__lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+          <span class="term__title">pankaj@platform: ~ &mdash; zsh &mdash; 80&times;24</span>
+        </div>
+        <div class="term__body" aria-hidden="true">
+<span class="ln cmd"><b class="u">pankaj@platform</b>:<b class="d">~</b>$ <span class="c">whoami</span></span>
+<span class="ln">pankaj-aswal</span>
+<span class="ln"> </span>
+<span class="ln cmd"><b class="u">pankaj@platform</b>:<b class="d">~</b>$ <span class="c">cat profile.yaml</span></span>
+<span class="ln"><i class="cm"># ~/profile.yaml</i></span>
+<span class="ln"><i class="k">role</i>: <i class="s">"SRE / DevOps Engineer"</i></span>
+<span class="ln"><i class="k">experience_years</i>: <i class="n">10</i></span>
+<span class="ln"><i class="k">current</i>: <i class="s">adidas</i></span>
+<span class="ln"><i class="k">clouds</i>:</span>
+<span class="ln">  - <i class="s">aws</i>      <i class="cm"># eks, rds, iam, route53</i></span>
+<span class="ln">  - <i class="s">azure</i></span>
+<span class="ln">  - <i class="s">gcp</i></span>
+<span class="ln"><i class="k">stack</i>:</span>
+<span class="ln">  <i class="k">orchestration</i>: <i class="s">kubernetes</i></span>
+<span class="ln">  <i class="k">iac</i>: [<i class="s">terraform</i>, <i class="s">ansible</i>]</span>
+<span class="ln">  <i class="k">ci_cd</i>: [<i class="s">github-actions</i>, <i class="s">jenkins</i>, <i class="s">argocd</i>]</span>
+<span class="ln"><i class="k">impact</i>:</span>
+<span class="ln">  <i class="k">rds_migrated_to_graviton</i>: <i class="n">110</i></span>
+<span class="ln">  <i class="k">cost_reduction</i>: <i class="s">"20-25%"</i></span>
+<span class="ln">  <i class="k">bank_migration_downtime</i>: <i class="s">"&lt;20m"</i></span>
+<span class="ln"> </span>
+<span class="ln cmd"><b class="u">pankaj@platform</b>:<b class="d">~</b>$ <span class="c">kubectl get availability</span></span>
+<span class="ln"><i class="h">NAME     STATUS   RELOCATION    NOTICE   AGE</i></span>
+<span class="ln">pankaj   <i class="ok">Ready</i>    eu,jp,uae     2mo      10y</span>
+<span class="ln"><b class="u">pankaj@platform</b>:<b class="d">~</b>$ <span class="term__cursor"></span></span>
+        </div>
       </figure>
     </div>
 
